@@ -191,7 +191,7 @@
     backdrop-filter: blur(6px);
   }
 
-  .info { left: 830px; top: 262px; width: 560px; min-height: 450px; padding: 26px 34px 28px;
+  .info { left: calc(50% + 30px); top: 262px; width: 560px; min-height: 450px; padding: 26px 34px 28px;
     clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
     opacity: 0; transform: translateX(120px) skewX(-6deg); pointer-events: none;
     transition: opacity .5s var(--ease-out), transform .7s var(--ease-out); }
@@ -464,11 +464,23 @@ const START_INDEX = 2;   // Keshan in the middle, as in the reference
 
 /* ---------- stage scaling ---------- */
 const stage = document.getElementById('stage');
+// Scale so the 1600x900 design always fits, then stretch the stage to fill the
+// rest of the window: no black bars on wider/taller screens. Edge-anchored UI
+// (logo, title, arrows, controls) follows the window edges; the cards stay centred.
 function fit() {
   const s = Math.min(innerWidth / 1600, innerHeight / 900);
+  stage.style.width = (innerWidth / s) + 'px';
+  stage.style.height = (innerHeight / s) + 'px';
   stage.style.transform = `translate(-50%, -50%) scale(${s})`;
 }
 addEventListener('resize', fit); fit();
+
+/* F = toggle real browser fullscreen */
+function toggleFullscreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {});
+  else document.exitFullscreen && document.exitFullscreen();
+}
+addEventListener('keydown', e => { if ((e.key === 'f' || e.key === 'F') && !e.repeat) toggleFullscreen(); });
 
 /* ---------- sparks ---------- */
 const sparks = document.getElementById('sparks');
