@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#000000" />
 <title>Cloud Community Days 2026 · Character Select</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,8 +21,33 @@
     --t: 700ms;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 100%; height: 100%; background: #12061f; overflow: hidden; }
-  body { display: grid; place-items: center; font-family: 'Rubik', system-ui, sans-serif; color: #fff; user-select: none; }
+  html, body { width: 100%; height: 100%; background: #12061f; overflow: hidden; overscroll-behavior: none; }
+  /* fixed body keeps the 1600px-wide stage from widening the page on phones */
+  body { position: fixed; inset: 0; font-family: 'Rubik', system-ui, sans-serif; color: #fff; user-select: none;
+    -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+  /* ---------- rotate-your-phone screen (phones held upright) ---------- */
+  .rotate { display: none; position: fixed; inset: 0; z-index: 100; background: #000; color: #fff;
+    flex-direction: column; align-items: center; justify-content: center; gap: 28px; text-align: center; padding: 24px; }
+  .rotate .glow { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 70% 40% at 50% 45%, rgba(255, 60, 210, .18), transparent 70%); }
+  .rotate img { width: min(70vw, 300px); position: relative; }
+  .rotate .phone { position: relative; width: 70px; height: 120px; margin: 18px 0 6px; border: 4px solid #fff; border-radius: 14px;
+    box-shadow: 0 0 22px rgba(255, 80, 220, .7), inset 0 0 12px rgba(255, 80, 220, .35);
+    animation: turn 2.6s cubic-bezier(.65, 0, .35, 1) infinite; }
+  .rotate .phone::before { content: ''; position: absolute; left: 50%; top: 7px; width: 18px; height: 4px; margin-left: -9px; border-radius: 2px; background: #fff; }
+  .rotate .phone::after { content: ''; position: absolute; inset: 18px 7px; border-radius: 4px;
+    background: linear-gradient(160deg, #7b3cff, #ff4fd8); opacity: .85; }
+  @keyframes turn { 0%, 15% { transform: rotate(0); } 45%, 70% { transform: rotate(-90deg); } 100% { transform: rotate(0); } }
+  .rotate .arc { position: absolute; width: 170px; height: 170px; border: 3px dashed rgba(255, 79, 216, .55); border-radius: 50%;
+    border-left-color: transparent; border-bottom-color: transparent; transform: rotate(-30deg); top: calc(50% - 155px); }
+  .rotate h2 { position: relative; font-family: 'Anton', sans-serif; font-style: italic; font-weight: 400; font-size: 44px; line-height: .95; letter-spacing: 2px;
+    -webkit-text-stroke: 1.5px #2a0d3d; paint-order: stroke fill; text-shadow: 0 0 22px rgba(255, 80, 220, .7); transform: skewX(-10deg); }
+  .rotate h2 span { color: var(--pink); }
+  .rotate p { position: relative; font: italic 500 17px/1.4 'Rubik', sans-serif; color: rgba(255, 255, 255, .7); }
+  @media (orientation: portrait) and (pointer: coarse) {
+    .rotate { display: flex; }
+  }
 
   /* ---------- 16:9 stage, scaled to fit ---------- */
   #stage {
@@ -349,6 +375,13 @@
 </style>
 </head>
 <body>
+<div class="rotate" id="rotate">
+  <div class="glow"></div>
+  <img src="assets/logo-ccd.png" alt="cloud community days 2026" draggable="false">
+  <div class="phone"></div>
+  <h2>ROTATE YOUR<br><span>PHONE</span></h2>
+  <p>Turn your phone sideways to choose your speaker</p>
+</div>
 <div id="stage" class="booting">
   <video class="bg" src="assets/bg.mp4" poster="assets/bg.jpg" autoplay muted loop playsinline preload="auto"></video>
   <div class="tint"></div>
@@ -419,7 +452,7 @@
     <div class="loader">
       <div class="track"><div class="fill" id="sFill"></div></div>
       <div class="lrow"><span class="lt">LOADING<i>.</i><i>.</i><i>.</i></span><span class="pct" id="sPct">0%</span></div>
-      <div class="press">PRESS <b>ANY KEY</b> TO START</div>
+      <div class="press" id="pressTxt">PRESS <b>ANY KEY</b> TO START</div>
     </div>
   </div>
 
@@ -474,6 +507,9 @@ function fit() {
   stage.style.transform = `translate(-50%, -50%) scale(${s})`;
 }
 addEventListener('resize', fit); fit();
+addEventListener('orientationchange', () => setTimeout(fit, 250));
+const isTouch = matchMedia('(pointer: coarse)').matches;
+if (isTouch) document.getElementById('pressTxt').innerHTML = '<b>TAP</b> TO START';
 
 /* F = toggle real browser fullscreen */
 function toggleFullscreen() {
