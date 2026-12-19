@@ -217,7 +217,7 @@
     backdrop-filter: blur(6px);
   }
 
-  .info { left: calc(50% + 30px); top: 262px; width: 560px; min-height: 450px; padding: 26px 34px 28px;
+  .info { left: calc(50% + 30px); top: 360px; width: 560px; padding: 26px 34px 28px;
     clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
     opacity: 0; transform: translateX(120px) skewX(-6deg); pointer-events: none;
     transition: opacity .5s var(--ease-out), transform .7s var(--ease-out); }
@@ -416,16 +416,7 @@
     <div class="iname reveal" id="iName"></div>
     <div class="irole reveal" id="iRole"></div>
     <div class="iloc reveal" id="iLocRow"><svg viewBox="0 0 20 26"><path d="M10 0C4.5 0 0 4.4 0 9.8 0 17 10 26 10 26s10-9 10-16.2C20 4.4 15.5 0 10 0zm0 14a4 4 0 110-8 4 4 0 010 8z" fill="#d89cff"/></svg><span id="iLoc"></span></div>
-    <hr class="reveal">
-    <div class="reveal">
-      <div class="lbl"><svg viewBox="0 0 24 26"><rect x="7" y="0" width="10" height="16" rx="5" fill="#ff4fd8"/><path d="M3 11a9 9 0 0018 0M12 20v5M7 25h10" stroke="#ff4fd8" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>Talk Title</div>
-      <div class="italk" id="iTalk"></div>
-    </div>
-    <hr class="reveal">
-    <div class="reveal">
-      <div class="lbl"><svg viewBox="0 0 24 24"><path d="M12 1l3.2 7 7.6.8-5.7 5.1 1.6 7.5L12 17.6 5.3 21.4l1.6-7.5L1.2 8.8 8.8 8z" fill="#ffc21a"/></svg>About</div>
-      <div class="iabout" id="iAbout"></div>
-    </div>
+  </div>
   </div>
 
   <!-- Main button -->
@@ -490,8 +481,6 @@ const SPEAKERS = [
     talk: TBA, about: 'Umesh is a Senior Technical Consultant at Google.' },
   { id: 'rivu', name: 'Rivu Chakraborty', role: 'Engineering Lead, Sarvam AI', tag: 'GDE · Android & Kotlin', img: 'assets/rivu.jpg',
     talk: TBA, about: 'Rivu is an Engineering Lead at Sarvam AI and a Google Developer Expert for Android and Kotlin.' },
-  { id: 'kalika', name: 'Kalika Prasad Mishra', role: 'Chief Technology Officer', tag: '@ Codes For Tomorrow', img: 'assets/kalika.jpg',
-    talk: TBA, about: 'Kalika is the Chief Technology Officer at Codes For Tomorrow.' },
 ];
 const START_INDEX = 2;   // Keshan in the middle, as in the reference
 
@@ -611,8 +600,6 @@ function fillInfo() {
     document.getElementById("iRole").textContent = sp.tag && sp.tag.startsWith("@ ") ? `${sp.role}, ${sp.tag.slice(2)}` : sp.role;
     document.getElementById("iLoc").textContent = sp.loc || "";
     document.getElementById("iLocRow").style.display = sp.loc ? "" : "none";
-    document.getElementById('iTalk').textContent = sp.talk;
-    document.getElementById('iAbout').textContent = sp.about;
   };
   if (!detail) { apply(); return; }
   // re-run staggered reveal when switching speakers in detail mode
